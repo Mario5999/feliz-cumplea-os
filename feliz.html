@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🎉 Feliz Cumpleaños, Chad 🎉</title>
+
+  <!-- ===== CSS ===== -->
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #162032;
+      --text: #ffffff;
+      --accent: #3b82f6;
+      /* Azul brillante */
+      --accent-2: #06b6d4;
+      /* Cian/Teal */
+      --gold: #f59e0b;
+      /* Naranja/Ambar */
+      --success: #10b981;
+      /* Verde esmeralda */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg);
+    }
+
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      color: var(--text);
+    }
+
+    /* Mosaico de fondo */
+    .mosaic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .mosaic-bg div {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      /* Oscurecemos un poco las imágenes para que el texto siga siendo muy fácil de leer */
+      filter: brightness(0.6);
+      transition: filter 0.3s ease;
+    }
+
+    .mosaic-bg div:hover {
+      filter: brightness(0.8);
+    }
+
+    /* Fondo animado sutil */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.5), transparent 60%),
+        radial-gradient(1px 1px at 80% 30%, rgba(255, 255, 255, 0.4), transparent 60%),
+        radial-gradient(1px 1px at 50% 80%, rgba(255, 255, 255, 0.6), transparent 60%);
+      animation: twinkle 6s linear infinite;
+      opacity: .5;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        filter: brightness(1);
+      }
+
+      50% {
+        filter: brightness(1.5);
+      }
+    }
+
+    /* Contenedor principal */
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+
+    .card {
+      width: min(900px, 92vw);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+        var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      padding: 28px 28px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Título principal */
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+      text-align: center;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Subtítulo */
+    p.subtitle {
+      margin: 10px 0 16px;
+      text-align: center;
+      font-size: clamp(1rem, 3.2vw, 1.2rem);
+      color: #cfd3ff;
+    }
+
+    /* Botonera */
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 14px 0 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .08s ease, border-color .2s ease, box-shadow .2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn.primary {
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      border: none;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      /* Sombra azul */
+    }
+
+    .btn.success {
+      background: linear-gradient(90deg, var(--success), var(--accent-2));
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      border: none;
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3);
+      /* Sombra cian */
+    }
+
+    /* Línea decorativa */
+    .divider {
+      height: 1px;
+      margin: 16px 0 12px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    }
+
+    /* Mensaje */
+    .message {
+      text-align: center;
+      font-size: clamp(1rem, 3.5vw, 1.15rem);
+      color: #e9ecff;
+    }
+
+    /* Globos */
+    .balloons {
+      position: absolute;
+      inset: auto 0 -20px 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .balloon {
+      width: 24px;
+      height: 32px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      bottom: -50px;
+      animation: floatUp 12s linear infinite;
+      box-shadow: inset -6px -10px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      width: 2px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.5);
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      50% {
+        transform: translateY(-45vh) translateX(12px) rotate(2deg);
+      }
+
+      100% {
+        transform: translateY(-90vh) translateX(-8px) rotate(-2deg);
+        opacity: 0;
+      }
+    }
+
+    /* Confeti canvas */
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Pie */
+    .footer {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #b8bcff;
+    }
+
+    /* Pantalla inicial */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #0f1020;
+      display: grid;
+      place-items: center;
+      z-index: 100;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    /* Fondo GIF dividido de la pantalla inicial */
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      /* Dividido de manera horizontal (arriba y abajo) */
+    }
+
+    .intro-bg div {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: brightness(0.5);
+      /* Oscurecemos para que resalte el botón */
+    }
+
+    .intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .btn-open {
+      font-size: 1.5rem;
+      padding: 18px 40px;
+      border-radius: 50px;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+      /* Sombra azul */
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+      }
+
+      70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 20px rgba(59, 130, 246, 0);
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Pantalla inicial de bienvenida -->
+  <div id="intro-screen" class="intro-screen">
+    <!-- Contenedor para 2 GIFs -->
+    <div class="intro-bg">
+      <!-- GIF de arriba -->
+      <div style="background-image: url('./5c0db6d7d688da38a9d557914640a287.gif')"></div>
+      <!-- GIF de abajo -->
+      <div style="background-image: url('./14fc7d1120735dd8e2064a38913ea339.gif')"></div>
+    </div>
+
+    <button id="btnOpen" class="btn primary btn-open" aria-label="Abrir regalo">🎁 ¡Ábreme! 🎁</button>
+  </div>
+
+  <!-- Audio de fondo (Reemplaza "musica.mp3" con el nombre de tu archivo) -->
+  <audio id="bgMusic" loop>
+    <source src="./WhatsApp Audio 2026-05-01 at 9.05.17 PM.mpeg" type="audio/mpeg">
+  </audio>
+
+  <!-- Mosaico de 4 imágenes de fondo -->
+  <div class="mosaic-bg">
+    <div style="background-image: url('./demon-slayer-anime-rengoku.avif')"></div>
+    <div style="background-image: url('./1332281.jpeg')"></div>
+    <div style="background-image: url('./3a2495e8-f347-4345-ae52-dd2eae55f117_2000x3000.jpg')"></div>
+    <div style="background-image: url('./97bbbb1dd00a72b5bf99be25a2c2159758a635be27d550598ca1540de246aa57.jpg')"></div>
+  </div>
+
+  <div class="stars" aria-hidden="true"></div>
+  <canvas id="confetti"></canvas>
+
+  <main class="wrap">
+    <section class="card" aria-label="Tarjeta de cumpleaños">
+      <h1>¡Feliz cumpleaños, Chad! 🎂</h1>
+      <p class="subtitle">Que este nuevo año te traiga alegría, salud y momentos inolvidables.</p>
+
+      <div class="actions">
+        <button id="btnConfetti" class="btn primary" aria-label="Lanzar confeti">🎉 Lanzar confeti 🎊</button>
+        <button id="btnVelitas" class="btn success" aria-label="Encender velitas">🕯️ Encender velitas 🎂</button>
+        <button id="btnMensaje" class="btn" aria-label="Mostrar mensaje especial">📝 Mensaje especial 📝</button>
+      </div>
+
+      <div class="divider" role="separator"></div>
+
+      <p id="mensaje" class="message" aria-live="polite">
+        Hoy celebramos a una persona única. ¡Mantén tu corazón ardiendo, Chad!
+      </p>
+
+      <!-- Globos animados -->
+      <div class="balloons" aria-hidden="true">
+        <!-- Se crean desde JS para variar colores y tiempos -->
+      </div>
+
+      <p class="footer">Hecho con energia maldita y respiracion del programador ✨</p>
+    </section>
+  </main>
+
+  <!-- ===== JS ===== -->
+  <script>
+    // Utilidad: número aleatorio en rango
+    const rand = (min, max) => Math.random() * (max - min) + min;
+
+    // ===== Globos =====
+    (function createBalloons() {
+      const container = document.querySelector('.balloons');
+      const colors = ['#3b82f6', '#06b6d4', '#f59e0b', '#10b981', '#6366f1', '#eab308', '#14b8a6'];
+      for (let i = 0; i < 24; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        const color = colors[i % colors.length];
+        const left = rand(5, 95);
+        const delay = rand(0, 10);
+        const scale = rand(0.9, 1.4);
+        b.style.left = left + '%';
+        b.style.background = `radial-gradient(120% 120% at 20% 20%, rgba(255,255,255,0.6), ${color} 40%)`;
+        b.style.animationDelay = `${delay}s`;
+        b.style.transform = `scale(${scale})`;
+        container.appendChild(b);
+      }
+    })();
+
+    // ===== Confeti simple en canvas (sin librerías) =====
+    const confettiCanvas = document.getElementById('confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function makeConfettiBurst(count = 180) {
+      const colors = ['#3b82f6', '#06b6d4', '#f59e0b', '#10b981', '#6366f1', '#eab308'];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: confettiCanvas.width / 2,
+          y: confettiCanvas.height / 2,
+          vx: rand(-6, 6),
+          vy: rand(-10, -3),
+          g: rand(0.08, 0.18),
+          w: rand(6, 12),
+          h: rand(2, 6),
+          rot: rand(0, Math.PI * 2),
+          vr: rand(-0.2, 0.2),
+          color: colors[Math.floor(rand(0, colors.length))]
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        requestAnimationFrame(stepConfetti);
+      }
+    }
+
+    function stepConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter(p => p.y - p.h < confettiCanvas.height);
+      for (const p of confettiPieces) {
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+
+      if (confettiPieces.length) {
+        requestAnimationFrame(stepConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+
+    // ===== Velitas (partículas cálidas alrededor del título) =====
+    const title = document.querySelector('h1');
+    const velasParticles = [];
+    let velasRunning = false;
+
+    function spawnVelita() {
+      const rect = title.getBoundingClientRect();
+      const x = rand(rect.left, rect.right);
+      const y = rect.top - 6; // sobre el título
+      velasParticles.push({
+        x, y,
+        vx: rand(-0.2, 0.2),
+        vy: rand(-0.8, -0.3),
+        life: rand(40, 80),
+        color: `rgba(255, 209, 102, ${rand(0.6, 1)})`
+      });
+    }
+
+    function stepVelitas() {
+      ctx.clearRect(0, 0, 0, 0); // no limpiar confetti canvas desde aquí
+      for (const p of velasParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+      }
+      // dibujar en el mismo canvas para simplicidad
+      ctx.save();
+      // pequeño brillo con composición
+      ctx.globalCompositeOperation = 'lighter';
+      for (const p of velasParticles) {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      // limpiar las extintas
+      for (let i = velasParticles.length - 1; i >= 0; i--) {
+        if (velasParticles[i].life <= 0) velasParticles.splice(i, 1);
+      }
+      if (velasRunning) {
+        requestAnimationFrame(stepVelitas);
+      }
+    }
+
+    // ===== Mensaje especial =====
+    const baseMessage = 'Hoy celebramos a una persona única. ¡Brilla con todo tu corazón, Cinthia!';
+    const altMessages = [
+      'Que tus sueños se vuelvan planes y tus planes, recuerdos hermosos.',
+      'Más risas, más aventuras y más gente bonita a tu alrededor.',
+      'Tu luz hace mejor cada día. ¡Que nunca se apague!',
+      'Salud, amor y proyectos que te hagan vibrar. ¡Feliz vida!'
+    ];
+
+    // ===== Eventos de UI =====
+    document.getElementById('btnConfetti').addEventListener('click', () => {
+      makeConfettiBurst(220);
+    });
+
+    document.getElementById('btnVelitas').addEventListener('click', () => {
+      if (!velasRunning) {
+        velasRunning = true;
+        // lanzar varias por segundo durante 4s
+        const interval = setInterval(spawnVelita, 60);
+        setTimeout(() => { clearInterval(interval); velasRunning = false; }, 4000);
+        stepVelitas();
+      }
+    });
+
+    document.getElementById('btnMensaje').addEventListener('click', () => {
+      const el = document.getElementById('mensaje');
+      const next = altMessages[Math.floor(rand(0, altMessages.length))];
+      el.textContent = next;
+      // sutil animación
+      el.style.transition = 'transform .25s ease, opacity .25s ease';
+      el.style.transform = 'translateY(-4px)';
+      el.style.opacity = '0.8';
+      setTimeout(() => {
+        el.style.transform = 'translateY(0)';
+        el.style.opacity = '1';
+      }, 250);
+    });
+
+    // ===== Pantalla inicial =====
+    const introScreen = document.getElementById('intro-screen');
+    const btnOpen = document.getElementById('btnOpen');
+    const wrap = document.querySelector('.wrap');
+
+    // Ocultar tarjeta principal inicialmente
+    wrap.style.opacity = '0';
+    wrap.style.transform = 'scale(0.8)';
+    wrap.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+
+    btnOpen.addEventListener('click', () => {
+      // Reproducir música
+      const bgMusic = document.getElementById('bgMusic');
+      if (bgMusic) {
+        bgMusic.volume = 0.5; // Ajusta el volumen de 0.0 a 1.0
+        bgMusic.play().catch(err => console.log('El navegador bloqueó la reproducción:', err));
+      }
+
+      // Ocultamos la pantalla de inicio
+      introScreen.classList.add('hidden');
+
+      // Esperamos un poco para mostrar la tarjeta con un efecto de revelación
+      setTimeout(() => {
+        wrap.style.opacity = '1';
+        wrap.style.transform = 'scale(1)';
+
+        // Lanzamos confeti
+        makeConfettiBurst(220);
+      }, 400);
+    });
+  </script>
+</body>
+
+</html>
